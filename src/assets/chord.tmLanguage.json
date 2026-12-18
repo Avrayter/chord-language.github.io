@@ -1,0 +1,162 @@
+{
+  "name": "Chord",
+  "scopeName": "source.chord",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#chars" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#builtins" },
+    { "include": "#types" },
+    { "include": "#functions" },
+    { "include": "#variables" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.chord",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.chord",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.chord",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.chord",
+          "match": "\\\\([ntr\\\\'\"0]|x[0-9a-fA-F]{2})"
+        }
+      ]
+    },
+    "chars": {
+      "name": "string.quoted.single.chord",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.chord",
+          "match": "\\\\([ntr\\\\'\"0]|x[0-9a-fA-F]{2})"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.chord",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.chord",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.chord",
+          "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*\\b"
+        },
+        {
+          "name": "constant.numeric.integer.chord",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.chord",
+          "match": "\\b(if|else|for|in|while|switch|case|default|break|continue|return|import|as)\\b"
+        },
+        {
+          "name": "storage.type.chord",
+          "match": "\\b(note|chord|notes|func|init|const)\\b"
+        },
+        {
+          "name": "storage.modifier.chord",
+          "match": "\\b(audible|muted|harmonize)\\b"
+        },
+        {
+          "name": "support.type.primitive.chord",
+          "match": "\\b(int|float|bool|string|char|byte|void)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.chord",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "variable.language.self.chord",
+          "match": "\\bself\\b"
+        },
+        {
+          "name": "variable.other.constant.chord",
+          "match": "\\b[A-Z][A-Z0-9_]+\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.chord",
+          "match": "\\b(print|println|read_line|len|bytes|str_from_bytes|panic|str)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.method.chord",
+          "match": "(?<=\\.)(append|extend|insert|remove|pop|clear)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "entity.name.type.chord",
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.chord",
+          "match": "(?<=\\bfunc\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "entity.name.function.call.chord",
+          "match": "\\b[a-z_][a-zA-Z0-9_]*\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "variables": {
+        "patterns": [
+          {
+            "name": "variable.other.property.chord",
+            "match": "(?<=\\.)[a-z_][a-zA-Z0-9_]*\\b"
+          },
+          {
+            "name": "variable.other.assignment.chord",
+            "match": "\\b[a-z_][a-zA-Z0-9_]*\\b(?=\\s*(=|\\+=|-=|\\*=|/=|%=))"
+          },
+          {
+            "name": "variable.other.declaration.chord",
+            "match": "(?<=\\b(int|float|bool|string|char|byte|[A-Z][a-zA-Z0-9_]*)\\s+)[a-z_][a-zA-Z0-9_]*\\b"
+          }
+        ]
+      },
+    "operators": {
+      "name": "keyword.operator.chord",
+      "match": "==|!=|<=|>=|<<|>>|&&|\\|\\||\\+=|-=|\\*=|/=|%=|[+\\-*/%&|^~!<>=]"
+    }
+  }
+}

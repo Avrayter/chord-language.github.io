@@ -1,0 +1,100 @@
+---
+title: Getting Started
+description: Install Chord and run your first .chr program.
+---
+
+Chord is a general purpose programming language inspired by musical composition elements. It features a composition-based building system using `note`s and `chord`s, strong typing, and value semantics. This guide will help you get started with installing the language and creating your first program.
+
+:::tip[Tip]
+Because Chord is still in `v0.x.x` beta state, there will be frequent updates and some bugs. Be sure to update Chord regularly and report all bugs to the [Issue Tracker](https://github.com/chord-language/chord/issues).
+:::
+
+## QuickStart
+
+### Install Chord
+
+To install Chord, you may download a compiled binary from [GitHub Releases](https://github.com/chord-language/chord/releases), or install manually. Note that you will need the [Go](https://go.dev/) Programming Language installed to install manually.
+
+Run the following commands to install Chord using Go:
+
+```bash
+go install github.com/chord-language/chord/cmd/chord@latest
+```
+
+Then run the following to ensure Chord is installed properly:
+
+```bash
+chord help
+```
+
+### Run your first program
+
+Chord is now installed, and it's time to write your first program. We will start with the classic smoke test of writing "Hello World".
+
+```chord title="hello.chr"
+func main() {
+	println("Hello, Chord!");
+}
+```
+
+Chord uses a `main()` function as an entrypoint to all programs, and the `println()` function is built-in and takes one or more primitive values (`int`, `float`, `bool`, `char`, `byte`, `string`) and prints them to the standard output. Now, you can run your file using the following commands:
+
+- `chord play hello.chr`: Runs the specified file
+- `chord check hello.chr`: Type-checks your Chord file without running
+
+### A taste of Chord
+
+Chord can do much more than simply printing "Hello World"! Chord's standout feature is its compositional elements. A `note` acts as a building block, while a `chord` is a composite type which can be composed of multiple `note`s. This allows you to reuse existing code without the tree hierarchies of inheritance. Remember that `chord`s and `note`s represent a `has-a` relationship, rather than classic inheritance, which uses an `is-a` relationship.
+
+Below is an example of using Chord's compositional elements:
+
+```chord title="power_chord.chr"
+note Tone {
+	audible float freq;
+	harmonize float gain = 1.0;
+	muted float phase = 0.0;
+
+	init(float freq, float gain) {
+		self.freq = freq;
+		self.gain = gain;
+	}
+
+	audible func effective_freq() float {
+		return freq * gain;
+	}
+}
+
+chord PowerChord {
+	notes {
+		audible Tone root;
+		muted Tone fifth;
+	}
+
+	audible string label;
+
+	init(Tone root, Tone fifth, string label) {
+		self.root = root;
+		self.fifth = fifth;
+		self.label = label;
+	}
+
+	audible func root_power() float {
+		return root.effective_freq() * root.gain;
+	}
+}
+
+func main() {
+	Tone root = Tone(110.0, 0.8);
+	Tone fifth = Tone(165.0, 0.6);
+
+	PowerChord pc = PowerChord(root, fifth, "A5");
+	println(pc.label, pc.root_power());
+}
+```
+
+## Next steps
+
+- [Tour of Chord](/tour/basics/): Learn how to use Chord syntax with guided tutorials
+- [Standard Library](/stdlib/math/): Learn about the built-in standard library modules 
+- [Examples](/examples/wav-synth/): See full examples of how to use Chord
+- [Language Specification](/reference/spec/): Read the full specification for the Chord Language
