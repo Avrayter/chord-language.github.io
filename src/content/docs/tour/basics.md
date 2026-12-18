@@ -4,6 +4,7 @@ description: Primitive types, zero-initialization, constants, and strict type co
 sidebar:
   order: 1
 ---
+## Primitive Types
 
 Chord features 6 primitive data types, which can be assigned to `variables` and `constants`.
 
@@ -14,6 +15,8 @@ These data types include:
 - `char`: An `8-bit` single character wrapped in `''`
 - `byte`: An `8-bit` unsigned `0..255` integer
 - `string`: An immutable sequence of `char`s
+
+## Variables & Zero-Initialization
 
 You can declare variables in Chord using a 3-part syntax. First, declare the `type` of the variable, such as `int`, then pick an `identifier`, which is the name you'll use to reference that variable throughout your code. Next, use an `=` sign to assign an expression. The value on the right side must be the **same type** as the declared type. Once a variable is declared, **its type cannot change**.
 
@@ -56,12 +59,16 @@ char part = hello[0]; // 'H'
  ^  Index 0 ('H')
 ```
 
+## Constants
+
 Constants are variables that **cannot be modified** after declaration. They must be a primitive type (not a `note` or `chord`), are immutable, and are order-independent at the top level, making them usable as fixed array sizes:
 
 ```chord
 const int MAX_VOICES = 8;
 const float DEFAULT_HZ = 440.0;
 ```
+
+## Strict Typing & Casts
 
 Chord uses **strict static typing** and **explicit casts**. This means types won't suddenly change on you, and you can't pass incorrect data types to functions. Mismatches are caught at compile time rather than causing surprises at runtime.
 
