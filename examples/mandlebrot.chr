@@ -24,9 +24,6 @@ note Complex
         return Complex(c.real + self.real, c.imaginary + self.imaginary);
     }
 
-    audible func negate() Complex {
-        return Complex( -self.real, -self.imaginary);
-    }
 
     audible func multiply(Complex c) Complex {
         return Complex(self.real * c.real - (self.imaginary * c.imaginary), (self.real * c.imaginary) + (c.real * self.imaginary));
