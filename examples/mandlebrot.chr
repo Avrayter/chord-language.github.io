@@ -33,9 +33,12 @@ note Complex
     }
 
     audible func mulinvert() Complex {
-        return Complex(1.0/self.real, 1.0/self.imaginary);
+        float denom = self.real * self.real + self.imaginary * self.imaginary;
+        if (denom == 0.0) {
+            panic("cannot invert 0 + 0i");
+        }
+        return Complex(self.real / denom, -self.imaginary / denom);
     }
-}
 
 func isinset(Complex z) bool {
     Complex c = Complex(0.0,0.0);
